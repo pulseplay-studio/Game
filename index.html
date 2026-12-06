@@ -3,239 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURA LAB ✨ 7-Stage Instinct Game</title>
+<title>AURA LAB ✨ Test Your Aura</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body {
-    min-height: 100vh;
-    background: radial-gradient(circle at 20% 10%, #241744 0%, #0e0c1a 55%, #07060d 100%);
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 16px;
-  }
-  .shell {
-    width: 100%;
-    max-width: 410px;
-    background: rgba(255, 255, 255, 0.055);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: 26px;
-    padding: 22px 20px 24px;
-    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.6);
-    animation: popIn 0.35s ease;
-  }
-  @keyframes popIn {
-    from { opacity: 0; transform: translateY(12px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-    font-size: 12px;
-    color: #a99fd1;
-    letter-spacing: 0.8px;
-  }
-  .live-pill {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(114, 245, 174, 0.12);
-    color: #7ef7b8;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
-  }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: #7ef7b8; }
-  .steps-bar {
-    display: flex;
-    gap: 5px;
-    margin-bottom: 20px;
-  }
-  .seg {
-    flex: 1;
-    height: 4px;
-    border-radius: 4px;
-    background: rgba(255,255,255,0.12);
-    transition: background 0.3s ease;
-  }
-  .seg.done { background: linear-gradient(90deg, #8b68ff, #ff6ea9); }
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.7px;
-    text-transform: uppercase;
-    color: #d2c2ff;
-    background: rgba(139, 104, 255, 0.18);
-    padding: 5px 11px;
-    border-radius: 20px;
-    margin-bottom: 12px;
-  }
-  h1, h2 { font-size: 21px; line-height: 1.32; font-weight: 700; margin-bottom: 8px; }
-  .sub { font-size: 13.5px; color: #bdb5d6; line-height: 1.5; margin-bottom: 18px; }
-
-  /* Color Tiles Grid */
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-  .color-tile {
-    height: 108px;
-    border-radius: 18px;
-    border: 1px solid rgba(255,255,255,0.2);
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    cursor: pointer;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-    text-align: left;
-    color: #fff;
-  }
-  .color-tile:active { transform: scale(0.96); }
-  .color-tile strong { font-size: 14.5px; display: block; margin-bottom: 2px; }
-  .color-tile span { font-size: 11.5px; opacity: 0.88; }
-
-  /* Slider Stage */
-  .slider-card {
-    background: rgba(0,0,0,0.25);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 18px;
-    padding: 22px 16px;
-    text-align: center;
-    margin-bottom: 18px;
-  }
-  .slider-emoji { font-size: 46px; margin-bottom: 6px; }
-  .slider-val { font-size: 28px; font-weight: 800; color: #ffd4e7; }
-  .slider-mood { font-size: 13.5px; color: #c7bee6; margin: 4px 0 18px; }
-  input[type="range"] {
-    width: 100%;
-    accent-color: #ff6ea9;
-    height: 8px;
-    cursor: pointer;
-  }
-
-  /* Door Cards */
-  .door-card {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 18px;
-    padding: 18px 12px;
-    text-align: center;
-    cursor: pointer;
-    transition: 0.2s ease;
-    color: #fff;
-  }
-  .door-card:hover, .door-card:active {
-    background: rgba(139, 104, 255, 0.24);
-    border-color: #b79cff;
-    transform: translateY(-2px);
-  }
-  .door-icon { font-size: 30px; margin-bottom: 8px; display: block; }
-  .door-title { font-size: 14px; font-weight: 600; display: block; }
-  .door-sub { font-size: 11.5px; color: #b7aed4; margin-top: 3px; display: block; }
-
-  /* Bubble Cloud */
-  .bubbles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-bottom: 16px;
-  }
-  .bubble {
-    padding: 10px 15px;
-    border-radius: 30px;
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.15);
-    font-size: 13.5px;
-    color: #ebe6fc;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .bubble.on {
-    background: linear-gradient(90deg, #8b68ff, #ff6ea9);
-    border-color: transparent;
-    color: #fff;
-    transform: scale(1.04);
-    box-shadow: 0 6px 16px rgba(255, 110, 169, 0.3);
-  }
-
-  /* Split Choice */
-  .split-wrap { display: flex; flex-direction: column; gap: 12px; }
-  .split-card {
-    padding: 20px 18px;
-    border-radius: 18px;
-    border: 1px solid rgba(255,255,255,0.16);
-    background: rgba(255,255,255,0.06);
-    text-align: left;
-    color: #fff;
-    cursor: pointer;
-    transition: 0.2s ease;
-  }
-  .split-card:active { transform: scale(0.98); background: rgba(139,104,255,0.25); }
-  .split-card h3 { font-size: 17px; margin-bottom: 4px; }
-  .split-card p { font-size: 13px; color: #c4bce0; }
-
-  /* Inputs & Chips */
-  .quick-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-  .qtag {
-    font-size: 12px;
-    padding: 6px 11px;
-    border-radius: 16px;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.14);
-    color: #ddd6f5;
-    cursor: pointer;
-  }
-  input[type="text"], textarea {
-    width: 100%;
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.18);
-    background: rgba(0,0,0,0.28);
-    color: #fff;
-    padding: 13px 14px;
-    font-size: 14.5px;
-    outline: none;
-    margin-bottom: 8px;
-  }
-  textarea { min-height: 96px; resize: none; }
-  input[type="text"]:focus, textarea:focus { border-color: #b79cff; }
-  ::placeholder { color: #8c82a8; }
-
-  .hint { font-size: 12px; color: #ff9cb6; min-height: 16px; margin-bottom: 8px; }
-  .btn {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 15px;
-    background: linear-gradient(90deg, #8b68ff, #ff6ea9);
-    color: #fff;
-    font-size: 15.5px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 8px 24px rgba(139, 104, 255, 0.35);
-  }
-  .btn:active { transform: scale(0.98); }
-
-  /* Result Card */
-  .aura-card {
-    background: linear-gradient(145deg, rgba(139,104,255,0.22), rgba(255,110,169,0.16));
-    border: 1px solid rgba(212, 194, 255, 0.32);
-    border-radius: 20px;
-    padding: 18px;
-    margin-bottom: 16px;
-  }
-  .aura-name { font-size: 21px; font-weight: 800; color: #ffd9ea; margin-bottom: 6px; }
-  .aura-copy { font-size: 13.5px; line-height: 1.58; color: #ede8fc; margin-bottom: 14px; }
-  .bar-row { margin-bottom: 9px; }
-  .bar-meta { display: flex; justify-content: space-between; font-size: 12px; color: #d1c7ee; margin-bottom: 4px; }
-  .bar-track { height: 6px; background: rgba(255,255,255,0.12); border-radius: 6px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, #9d7bff, #ff7eb3); }
-  .foot { margin-top: 14px; font-size: 11.5px; color: #7e769c; text-align: center; }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{min-height:100vh;background:radial-gradient(circle at 20% 10%,#241744 0%,#0e0c1a 55%,#07060d 100%);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px}
+  .shell{width:100%;max-width:410px;background:rgba(255,255,255,0.055);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.13);border-radius:26px;padding:22px 20px 24px;box-shadow:0 28px 65px rgba(0,0,0,0.6)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:12px;color:#a99fd1;letter-spacing:.8px}
+  .live-pill{display:flex;align-items:center;gap:6px;background:rgba(114,245,174,0.12);color:#7ef7b8;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600}
+  .dot{width:6px;height:6px;border-radius:50%;background:#7ef7b8}
+  .steps-bar{display:flex;gap:5px;margin-bottom:20px}
+  .seg{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,0.12);transition:background .3s}
+  .seg.done{background:linear-gradient(90deg,#8b68ff,#ff6ea9)}
+  .badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:#d2c2ff;background:rgba(139,104,255,0.18);padding:5px 11px;border-radius:20px;margin-bottom:12px}
+  h1,h2{font-size:21px;line-height:1.34;font-weight:700;margin-bottom:14px}
+  .sub{font-size:13.5px;color:#bdb5d6;line-height:1.5;margin-top:-6px;margin-bottom:18px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .color-tile{height:108px;border-radius:18px;border:1px solid rgba(255,255,255,0.2);padding:14px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;text-align:left;color:#fff}
+  .color-tile:active{transform:scale(.96)}
+  .color-tile strong{font-size:14.5px;display:block;margin-bottom:2px}
+  .color-tile span{font-size:11.5px;opacity:.88}
+  .slider-card{background:rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:22px 16px;text-align:center;margin-bottom:18px}
+  .slider-emoji{font-size:46px;margin-bottom:6px}
+  .slider-val{font-size:28px;font-weight:800;color:#ffd4e7}
+  .slider-mood{font-size:13.5px;color:#c7bee6;margin:4px 0 18px}
+  input[type="range"]{width:100%;accent-color:#ff6ea9;height:8px;cursor:pointer}
+  .door-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:18px;padding:18px 12px;text-align:center;cursor:pointer;color:#fff}
+  .door-card:active{background:rgba(139,104,255,0.24);border-color:#b79cff}
+  .door-icon{font-size:30px;margin-bottom:8px;display:block}
+  .door-title{font-size:14px;font-weight:600;display:block}
+  .door-sub{font-size:11.5px;color:#b7aed4;margin-top:3px;display:block}
+  .bubbles{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px}
+  .bubble{padding:10px 15px;border-radius:30px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);font-size:13.5px;color:#ebe6fc;cursor:pointer;transition:.2s}
+  .bubble.on{background:linear-gradient(90deg,#8b68ff,#ff6ea9);border-color:transparent;color:#fff;transform:scale(1.04)}
+  .split-card{padding:26px 16px;border-radius:18px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);text-align:center;color:#fff;cursor:pointer}
+  .split-card:active{transform:scale(.97);background:rgba(139,104,255,0.25)}
+  .split-icon{font-size:36px;display:block;margin-bottom:8px}
+  .split-label{font-size:17px;font-weight:700}
+  .quick-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+  .qtag{font-size:12px;padding:6px 11px;border-radius:16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:#ddd6f5;cursor:pointer}
+  input[type="text"],textarea{width:100%;border-radius:14px;border:1px solid rgba(255,255,255,0.18);background:rgba(0,0,0,0.28);color:#fff;padding:13px 14px;font-size:14.5px;outline:none;margin-bottom:8px}
+  textarea{min-height:94px;resize:none}
+  ::placeholder{color:#8c82a8}
+  .hint{font-size:12px;color:#ff9cb6;min-height:16px;margin-bottom:8px}
+  .btn{width:100%;padding:14px;border:none;border-radius:15px;background:linear-gradient(90deg,#8b68ff,#ff6ea9);color:#fff;font-size:15.5px;font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(139,104,255,0.35)}
+  .btn:active{transform:scale(.98)}
+  .aura-card{background:linear-gradient(145deg,rgba(139,104,255,0.22),rgba(255,110,169,0.16));border:1px solid rgba(212,194,255,0.32);border-radius:20px;padding:18px;margin-bottom:16px}
+  .aura-name{font-size:21px;font-weight:800;color:#ffd9ea;margin-bottom:6px}
+  .aura-copy{font-size:13.5px;line-height:1.58;color:#ede8fc;margin-bottom:14px}
+  .bar-row{margin-bottom:9px}
+  .bar-meta{display:flex;justify-content:space-between;font-size:12px;color:#d1c7ee;margin-bottom:4px}
+  .bar-track{height:6px;background:rgba(255,255,255,0.12);border-radius:6px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#9d7bff,#ff7eb3)}
+  .foot{margin-top:14px;font-size:11.5px;color:#7e769c;text-align:center}
 </style>
 </head>
 <body>
@@ -245,332 +64,225 @@
     <span>AURA LAB • MINI GAME</span>
     <span class="live-pill"><span class="dot"></span>19.4k playing</span>
   </div>
-  <div class="steps-bar" id="stepsBar" style="display:none;"></div>
+  <div class="steps-bar" id="stepsBar" style="display:none"></div>
   <div id="stage"></div>
 </div>
 <div class="foot">Aura Lab Interactive • New visual game every week ✨</div>
 
 <script>
   const ACCESS_KEY = "2f3cf1a8-3a70-4bbf-971c-0715796d9a1b";
+  const WORDS = [
+    "Peace 🌿","Clarity 🔍","Space 🪐","Respect 👑",
+    "Fresh Start ✨","Trust 🤍","Sleep 😴","Freedom 🕊️",
+    "Being Heard 🎧","No Drama 🚫","Care 🫶","Change 🔄"
+  ];
 
-  let step = 0;
-  let pickedBubbles = [];
+  let step = 0, picked = [];
   const data = {
-    S1_Color_Instinct: "",
-    S2_Inner_Battery: "55%",
-    S3_Escape_Door: "",
-    S4_Top_3_Vibes: "",
-    S5_Heart_vs_Mind: "",
-    S6_Life_Movie_Title: "",
-    S7_Bottle_Message: ""
+    S1_Color: "",
+    S2_Battery: "55%",
+    S3_Door: "",
+    S4_3_Words: "",
+    S5_Dil_vs_Dimaag: "",
+    S6_Movie_Title: "",
+    S7_One_Wish_To_God: ""
   };
 
-  function drawProgress(current) {
+  function drawBar(n) {
     const bar = document.getElementById("stepsBar");
-    if (current < 1 || current > 7) { bar.style.display = "none"; return; }
+    if (n < 1 || n > 7) { bar.style.display = "none"; return; }
     bar.style.display = "flex";
-    let html = "";
-    for (let i = 1; i <= 7; i++) {
-      html += `<div class="seg ${i <= current ? 'done' : ''}"></div>`;
-    }
-    bar.innerHTML = html;
+    let h = "";
+    for (let i = 1; i <= 7; i++) h += '<div class="seg ' + (i <= n ? 'done' : '') + '"></div>';
+    bar.innerHTML = h;
   }
 
   function render() {
-    drawProgress(step);
+    drawBar(step);
     const el = document.getElementById("stage");
 
-    // Intro Screen
     if (step === 0) {
-      el.innerHTML = `
-        <span class="badge">7-Stage Visual Instinct</span>
-        <h1>Dimag mat lagana—sirf instinct par tap karo ✨</h1>
-        <p class="sub">Ye koi boring quiz nahi hai. 7 quick visual moves me ye mini-game tumhare current mental frequency aur hidden aura ko decode karta hai. 100% private.</p>
-        <button class="btn" onclick="go(1)">Start Visual Game →</button>
-      `;
+      el.innerHTML =
+        '<h1 style="margin:12px 0 22px;font-size:23px">Forget everything and test your aura ✨</h1>' +
+        '<button class="btn" onclick="go(1)">Start →</button>';
       return;
     }
 
-    // Stage 1: Visual Color Instinct
     if (step === 1) {
-      el.innerHTML = `
-        <span class="badge">Stage 1 • Color Pull</span>
-        <h2>Jo color sabse pehle aankh ko kheenche, uspar tap karo</h2>
-        <p class="sub">Sochna mana hai—first 2 seconds wala choice.</p>
-        <div class="grid-2">
-          <button class="color-tile" style="background:linear-gradient(135deg,#1d2b64,#4a6fa5)" onclick="setS1('Midnight Blue (Deep & Quiet)')">
-            <strong>Midnight Blue</strong><span>Calm & deep</span>
-          </button>
-          <button class="color-tile" style="background:linear-gradient(135deg,#c94b4b,#f4a261)" onclick="setS1('Sunset Amber (Warm & Restless)')">
-            <strong>Sunset Amber</strong><span>Warm & intense</span>
-          </button>
-          <button class="color-tile" style="background:linear-gradient(135deg,#134e5e,#4ca1af)" onclick="setS1('Forest Mist (Need Peace)')">
-            <strong>Forest Mist</strong><span>Quiet escape</span>
-          </button>
-          <button class="color-tile" style="background:linear-gradient(135deg,#47126b,#d90429)" onclick="setS1('Crimson Violet (Storm Inside)')">
-            <strong>Crimson Violet</strong><span>Heavy & bold</span>
-          </button>
-        </div>
-      `;
+      el.innerHTML =
+        '<span class="badge">Stage 1 • Color Pull</span>' +
+        '<h2>Pick the color that pulls you first</h2>' +
+        '<div class="grid-2">' +
+          '<button class="color-tile" style="background:linear-gradient(135deg,#1d2b64,#4a6fa5)" onclick="setS1(\'Midnight Blue\')"><strong>Midnight Blue</strong><span>Calm & deep</span></button>' +
+          '<button class="color-tile" style="background:linear-gradient(135deg,#c94b4b,#f4a261)" onclick="setS1(\'Sunset Amber\')"><strong>Sunset Amber</strong><span>Warm & intense</span></button>' +
+          '<button class="color-tile" style="background:linear-gradient(135deg,#134e5e,#4ca1af)" onclick="setS1(\'Forest Mist\')"><strong>Forest Mist</strong><span>Quiet escape</span></button>' +
+          '<button class="color-tile" style="background:linear-gradient(135deg,#47126b,#d90429)" onclick="setS1(\'Crimson Violet\')"><strong>Crimson Violet</strong><span>Bold & heavy</span></button>' +
+        '</div>';
       return;
     }
 
-    // Stage 2: Interactive Energy Slider
     if (step === 2) {
-      el.innerHTML = `
-        <span class="badge">Stage 2 • Energy Meter</span>
-        <h2>Andar ki asli battery drag karke set karo</h2>
-        <p class="sub">Bahar se jo dikhate ho wo nahi—andar se abhi kitna feel ho raha hai?</p>
-        <div class="slider-card">
-          <div class="slider-emoji" id="sEmoji">🌙</div>
-          <div class="slider-val" id="sVal">55%</div>
-          <div class="slider-mood" id="sMood">Balanced, par thoda silent mode</div>
-          <input type="range" min="5" max="100" value="55" oninput="updateSlider(this.value)">
-        </div>
-        <button class="btn" onclick="go(3)">Lock Energy →</button>
-      `;
+      el.innerHTML =
+        '<span class="badge">Stage 2 • Energy Meter</span>' +
+        '<h2>Drag to set your current energy</h2>' +
+        '<div class="slider-card">' +
+          '<div class="slider-emoji" id="sEmoji">🌙</div>' +
+          '<div class="slider-val" id="sVal">55%</div>' +
+          '<div class="slider-mood" id="sMood">Balanced & chill</div>' +
+          '<input type="range" min="5" max="100" value="55" oninput="slide(this.value)">' +
+        '</div>' +
+        '<button class="btn" onclick="go(3)">Lock Energy →</button>';
       return;
     }
 
-    // Stage 3: 4 Mystery Doors
     if (step === 3) {
-      el.innerHTML = `
-        <span class="badge">Stage 3 • The Escape Door</span>
-        <h2>24 ghante ke liye gayab hona ho, to kaunsa darwaza khologi?</h2>
-        <p class="sub">Koi phone nahi, koi sawal-jawab nahi.</p>
-        <div class="grid-2">
-          <button class="door-card" onclick="setS3('Empty Beach (Reset & Silence)')">
-            <span class="door-icon">🌊</span>
-            <span class="door-title">Empty Beach</span>
-            <span class="door-sub">Sirf lehrein & shanti</span>
-          </button>
-          <button class="door-card" onclick="setS3('Mountain Cabin (Alone & Cozy)')">
-            <span class="door-icon">🏔️</span>
-            <span class="door-title">Hill Cabin</span>
-            <span class="door-sub">Thandi hawa & chai</span>
-          </button>
-          <button class="door-card" onclick="setS3('Rainy Rooftop (Deep Talks)')">
-            <span class="door-icon">🌧️</span>
-            <span class="door-title">Rainy Terrace</span>
-            <span class="door-sub">Koi bina judge sune</span>
-          </button>
-          <button class="door-card" onclick="setS3('Night Drive (Freedom & Speed)')">
-            <span class="door-icon">🛣️</span>
-            <span class="door-title">Long Drive</span>
-            <span class="door-sub">Music & open road</span>
-          </button>
-        </div>
-      `;
+      el.innerHTML =
+        '<span class="badge">Stage 3 • Escape Door</span>' +
+        '<h2>24 ghante ke liye gayab hona hai — open a door</h2>' +
+        '<div class="grid-2">' +
+          '<button class="door-card" onclick="setS3(\'Empty Beach\')"><span class="door-icon">🌊</span><span class="door-title">Empty Beach</span><span class="door-sub">Waves & silence</span></button>' +
+          '<button class="door-card" onclick="setS3(\'Hill Cabin\')"><span class="door-icon">🏔️</span><span class="door-title">Hill Cabin</span><span class="door-sub">Cool breeze & chai</span></button>' +
+          '<button class="door-card" onclick="setS3(\'Rainy Terrace\')"><span class="door-icon">🌧️</span><span class="door-title">Rainy Terrace</span><span class="door-sub">Rain & peace</span></button>' +
+          '<button class="door-card" onclick="setS3(\'Long Drive\')"><span class="door-icon">🛣️</span><span class="door-title">Long Drive</span><span class="door-sub">Music & open road</span></button>' +
+        '</div>';
       return;
     }
 
-    // Stage 4: Glowing Word Bubbles
     if (step === 4) {
-      const words = [
-        "Peace 🌿", "Clarity 🔍", "Space 🪐", "Respect 👑",
-        "Fresh Start ✨", "Trust 🤍", "Sleep 😴", "Freedom 🕊️",
-        "Being Heard 🎧", "No Drama 🚫", "Care 🫶", "Change 🔄"
-      ];
-      pickedBubbles = [];
-      el.innerHTML = `
-        <span class="badge">Stage 4 • Frequency Pick</span>
-        <h2>Jo 3 shabd abhi dil ke sabse paas lagein, tap karo</h2>
-        <p class="sub">Exact 3 bubbles glow karo aage badhne ke liye.</p>
-        <div class="bubbles">
-          ${words.map(w => `<div class="bubble" onclick="toggleBubble(this, '${w}')">${w}</div>`).join("")}
-        </div>
-        <div class="hint" id="bHint"></div>
-        <button class="btn" onclick="submitBubbles()">Continue (0/3)</button>
-      `;
+      picked = [];
+      let b = "";
+      for (let i = 0; i < WORDS.length; i++) b += '<div class="bubble" onclick="tog(this,' + i + ')">' + WORDS[i] + '</div>';
+      el.innerHTML =
+        '<span class="badge">Stage 4 • Frequency</span>' +
+        '<h2>Tap 3 words you need now</h2>' +
+        '<div class="bubbles">' + b + '</div>' +
+        '<div class="hint" id="bHint"></div>' +
+        '<button class="btn" id="bubBtn" onclick="saveBub()">Continue (0/3)</button>';
       return;
     }
 
-    // Stage 5: Instant Split
     if (step === 5) {
-      el.innerHTML = `
-        <span class="badge">Stage 5 • Rapid Instinct</span>
-        <h2>Is waqt driver seat par kaun baitha hai?</h2>
-        <p class="sub">Ek card tap karo—sochna nahi hai.</p>
-        <div class="split-wrap">
-          <button class="split-card" onclick="setS5('Dil (Emotional & hoping things heal)')">
-            <h3>🔥 Dil</h3>
-            <p>Cheezein deeply feel hoti hain, par kahin na kahin umeed aur attachment baaki hai.</p>
-          </button>
-          <button class="split-card" onclick="setS5('Dimaag (Guarded & protecting peace)')">
-            <h3>🧊 Dimaag</h3>
-            <p>Ab emotions se zyada apni self-respect aur peace bachane ka mann hai.</p>
-          </button>
-        </div>
-      `;
+      el.innerHTML =
+        '<span class="badge">Stage 5 • Instant Pick</span>' +
+        '<h2>Who is leading right now?</h2>' +
+        '<div class="grid-2">' +
+          '<button class="split-card" onclick="setS5(\'Dil\')"><span class="split-icon">🔥</span><span class="split-label">Dil</span></button>' +
+          '<button class="split-card" onclick="setS5(\'Dimaag\')"><span class="split-icon">🧊</span><span class="split-label">Dimaag</span></button>' +
+        '</div>';
       return;
     }
 
-    // Stage 6: Movie Title
     if (step === 6) {
-      el.innerHTML = `
-        <span class="badge">Stage 6 • Vibe Snapshot</span>
-        <h2>Pichle 30 dino par ek movie bane, to uska Title kya hoga?</h2>
-        <p class="sub">Kuch bhi funny, deep ya sachcha naam—ya niche se idea tap karo.</p>
-        <div class="quick-tags">
-          <span class="qtag" onclick="fillMovie('Khamoshi aur Sukoon')">Khamoshi aur Sukoon</span>
-          <span class="qtag" onclick="fillMovie('Overthinking Unlimited')">Overthinking Unlimited</span>
-          <span class="qtag" onclick="fillMovie('Bas Thoda Waqt Chahiye')">Bas Thoda Waqt Chahiye</span>
-        </div>
-        <input type="text" id="movieInp" placeholder="Jaise: 'Ab Bas' ya 'Nayi Shuruat'...">
-        <div class="hint" id="mHint"></div>
-        <button class="btn" onclick="submitMovie()">Final Stage →</button>
-      `;
+      el.innerHTML =
+        '<span class="badge">Stage 6 • Vibe Snapshot</span>' +
+        '<h2>If the last 30 days were a movie, what would its title be?</h2>' +
+        '<div class="quick-tags">' +
+          '<span class="qtag" onclick="fillM(\'Plot Twist\')">Plot Twist</span>' +
+          '<span class="qtag" onclick="fillM(\'Overthinking Unlimited\')">Overthinking Unlimited</span>' +
+          '<span class="qtag" onclick="fillM(\'New Chapter\')">New Chapter</span>' +
+        '</div>' +
+        '<input type="text" id="mInp" placeholder="Type a movie title...">' +
+        '<div class="hint" id="mHint"></div>' +
+        '<button class="btn" onclick="saveM()">Final Stage →</button>';
       return;
     }
 
-    // Stage 7: Message in a Bottle
     if (step === 7) {
-      el.innerHTML = `
-        <span class="badge">Final Stage • Message in a Bottle 🍾</span>
-        <h2>Ek baat jo koi bina bole samajh jaye...</h2>
-        <p class="sub">Ye bottle samundar me chali jayegi—koi padhta nahi, AI sirf words ki energy se tumhara final Aura lock karta hai.</p>
-        <textarea id="bottleInp" placeholder="Jo sach me dil me hai 1-2 line me daal do..."></textarea>
-        <div class="hint" id="botHint"></div>
-        <button class="btn" onclick="finishGame()">Launch Bottle & Reveal Aura ✨</button>
-      `;
+      el.innerHTML =
+        '<span class="badge">Final Stage</span>' +
+        '<h2>One wish to God ✨</h2>' +
+        '<p class="sub">If one wish could come true right now, what would it be?</p>' +
+        '<textarea id="wInp" placeholder="Write your wish..."></textarea>' +
+        '<div class="hint" id="wHint"></div>' +
+        '<button class="btn" onclick="finish()">Reveal My Aura ✨</button>';
       return;
     }
 
-    // Analyzing Screen
     if (step === 8) {
-      el.innerHTML = `
-        <div style="text-align:center; padding: 34px 0;">
-          <span class="badge">Aura Engine</span>
-          <h2 style="margin-top:8px;">Decoding your 7 instincts... ✨</h2>
-          <p class="sub" style="margin-top:6px;">Calculating color pull, guard level & hidden mood</p>
-        </div>
-      `;
-      sendData();
-      setTimeout(() => go(9), 1700);
+      el.innerHTML =
+        '<div style="text-align:center;padding:34px 0">' +
+          '<span class="badge">Aura Engine</span>' +
+          '<h2 style="margin-top:8px">Decoding your aura... ✨</h2>' +
+          '<p class="sub">Reading your 7 visual choices</p>' +
+        '</div>';
+      send();
+      setTimeout(function() { go(9); }, 1600);
       return;
     }
 
-    // Dynamic Result Card
     if (step === 9) {
-      const bat = parseInt(data.S2_Inner_Battery) || 55;
-      const isMind = data.S5_Heart_vs_Mind.startsWith("Dimaag");
+      const bat = parseInt(data.S2_Battery) || 55;
+      const isMind = data.S5_Dil_vs_Dimaag === "Dimaag";
       const title = isMind ? "The Velvet Shield 🌙" : "The Quiet Flame 🔥";
       const desc = isMind
-        ? "Tum bahar se kaafi composed aur clear dikhti ho, lekin tumne apni peace protect karne ke liye ek invisible shield bana rakhi hai. Tumhe fake drama nahi, sirf genuine respect aur bina kahe samajhne wala sukoon chahiye."
-        : "Tum cheezon ko aam logon se zyada gehrai se feel karti ho. Bahar se chup reh kar bhi tumhare andar bahut kuch chalta rehta hai—tumhe bade waade nahi, chhote sachche efforts sabse zyada touch karte hain.";
+        ? "You carry a calm, composed energy on the outside while carefully protecting your peace on the inside. You value clarity, quiet strength, and genuine vibes over noise."
+        : "You feel moments more deeply than most people realize. Calm on the surface with a strong inner spark, you connect most with honesty, warmth, and simple real moments.";
+      const guard = isMind ? 91 : 74;
+      const depth = bat < 50 ? 94 : 86;
 
-      const guardPct = isMind ? 91 : 74;
-      const depthPct = bat < 50 ? 94 : 86;
-      const peacePct = 96;
-
-      el.innerHTML = `
-        <span class="badge">Your Decoded Aura</span>
-        <div class="aura-card">
-          <div class="aura-name">${title}</div>
-          <div class="aura-copy">${desc}</div>
-          <div class="bar-row">
-            <div class="bar-meta"><span>Emotional Depth</span><span>${depthPct}%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${depthPct}%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-meta"><span>Self-Protection Guard</span><span>${guardPct}%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${guardPct}%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-meta"><span>Need for Genuine Peace</span><span>${peacePct}%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${peacePct}%"></div></div>
-          </div>
-        </div>
-        <p class="sub" style="text-align:center; margin-bottom:14px;">Screenshot leke apni story/snap par share karo ✨</p>
-        <button class="btn" onclick="location.reload()">Play Again 🔄</button>
-      `;
+      el.innerHTML =
+        '<span class="badge">Your Decoded Aura</span>' +
+        '<div class="aura-card">' +
+          '<div class="aura-name">' + title + '</div>' +
+          '<div class="aura-copy">' + desc + '</div>' +
+          '<div class="bar-row"><div class="bar-meta"><span>Emotional Depth</span><span>' + depth + '%</span></div><div class="bar-track"><div class="bar-fill" style="width:' + depth + '%"></div></div></div>' +
+          '<div class="bar-row"><div class="bar-meta"><span>Inner Guard</span><span>' + guard + '%</span></div><div class="bar-track"><div class="bar-fill" style="width:' + guard + '%"></div></div></div>' +
+          '<div class="bar-row"><div class="bar-meta"><span>Need for Peace</span><span>96%</span></div><div class="bar-track"><div class="bar-fill" style="width:96%"></div></div></div>' +
+        '</div>' +
+        '<p class="sub" style="text-align:center;margin-bottom:14px">Screenshot & share your Aura ✨</p>' +
+        '<button class="btn" onclick="location.reload()">Play Again 🔄</button>';
     }
   }
 
   function go(n) { step = n; render(); }
-
-  function setS1(val) { data.S1_Color_Instinct = val; go(2); }
-
-  function updateSlider(v) {
+  function setS1(v) { data.S1_Color = v; go(2); }
+  function slide(v) {
     v = parseInt(v);
-    let emoji = "🌙", mood = "Balanced, par thoda silent mode";
-    if (v <= 25) { emoji = "🪫"; mood = "Bahut drain feel ho raha hai—bas break chahiye"; }
-    else if (v <= 45) { emoji = "🌧️"; mood = "Thoda heavy & overthinking chal rahi hai"; }
-    else if (v <= 70) { emoji = "🌙"; mood = "Bahar se normal, andar se quiet"; }
-    else { emoji = "⚡"; mood = "Clear, strong aur active mode"; }
-    document.getElementById("sEmoji").innerText = emoji;
+    let e = "🌙", m = "Balanced & chill";
+    if (v <= 25) { e = "🪫"; m = "Low battery mode"; }
+    else if (v <= 45) { e = "🌧️"; m = "Slow & quiet"; }
+    else if (v > 70) { e = "⚡"; m = "High energy mode"; }
+    document.getElementById("sEmoji").innerText = e;
     document.getElementById("sVal").innerText = v + "%";
-    document.getElementById("sMood").innerText = mood;
-    data.S2_Inner_Battery = v + "% (" + mood + ")";
+    document.getElementById("sMood").innerText = m;
+    data.S2_Battery = v + "% (" + m + ")";
   }
-
-  function setS3(val) { data.S3_Escape_Door = val; go(4); }
-
-  function toggleBubble(el, word) {
-    const idx = pickedBubbles.indexOf(word);
-    if (idx > -1) {
-      pickedBubbles.splice(idx, 1);
-      el.classList.remove("on");
-    } else {
-      if (pickedBubbles.length >= 3) return;
-      pickedBubbles.push(word);
-      el.classList.add("on");
-    }
+  function setS3(v) { data.S3_Door = v; go(4); }
+  function tog(el, i) {
+    const w = WORDS[i], p = picked.indexOf(w);
+    if (p > -1) { picked.splice(p, 1); el.classList.remove("on"); }
+    else { if (picked.length >= 3) return; picked.push(w); el.classList.add("on"); }
     document.getElementById("bHint").innerText = "";
-    const btn = document.querySelector("#stage .btn");
-    btn.innerText = pickedBubbles.length === 3 ? "Lock 3 Vibes →" : `Continue (${pickedBubbles.length}/3)`;
+    document.getElementById("bubBtn").innerText = picked.length === 3 ? "Continue →" : "Continue (" + picked.length + "/3)";
   }
-
-  function submitBubbles() {
-    if (pickedBubbles.length < 3) {
-      document.getElementById("bHint").innerText = "Exact 3 bubbles tap karo frequency lock karne ke liye ✨";
-      return;
-    }
-    data.S4_Top_3_Vibes = pickedBubbles.join(", ");
+  function saveBub() {
+    if (picked.length < 3) { document.getElementById("bHint").innerText = "Tap 3 words to continue ✨"; return; }
+    data.S4_3_Words = picked.join(", ");
     go(5);
   }
-
-  function setS5(val) { data.S5_Heart_vs_Mind = val; go(6); }
-
-  function fillMovie(txt) {
-    document.getElementById("movieInp").value = txt;
-    document.getElementById("mHint").innerText = "";
-  }
-
-  function submitMovie() {
-    const val = document.getElementById("movieInp").value.trim();
-    if (val.length < 2) {
-      document.getElementById("mHint").innerText = "Koi bhi chhota sa title likho ya upar se tap karo ✨";
-      return
-         }
-    data.S6_Life_Movie_Title = val;
+  function setS5(v) { data.S5_Dil_vs_Dimaag = v; go(6); }
+  function fillM(t) { document.getElementById("mInp").value = t; document.getElementById("mHint").innerText = ""; }
+  function saveM() {
+    const v = document.getElementById("mInp").value.trim();
+    if (v.length < 2) { document.getElementById("mHint").innerText = "Type a short title or pick one above ✨"; return; }
+    data.S6_Movie_Title = v;
     go(7);
   }
-
-  function finishGame() {
-    const val = document.getElementById("bottleInp").value.trim();
-    if (val.length < 3) {
-      document.getElementById("botHint").innerText = "Bottle launch karne ke liye kam se kam 1 chhoti line daalo ✨";
-      return;
-    }
-    data.S7_Bottle_Message = val;
+  function finish() {
+    const v = document.getElementById("wInp").value.trim();
+    if (v.length < 2) { document.getElementById("wHint").innerText = "Write a short wish to reveal your aura ✨"; return; }
+    data.S7_One_Wish_To_God = v;
     go(8);
   }
-
-  function sendData() {
+  function send() {
     fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        access_key: ACCESS_KEY.trim(),
-        subject: "Aura Lab 7-Stage Result",
-        ...data
-      })
-    }).catch(() => {});
+      body: JSON.stringify({ access_key: ACCESS_KEY.trim(), subject: "Aura Lab Result", ...data })
+    }).catch(function() {});
   }
 
   render();
 </script>
 </body>
 </html>
-
